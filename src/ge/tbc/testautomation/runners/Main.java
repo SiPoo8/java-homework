@@ -1,52 +1,35 @@
 package ge.tbc.testautomation.runners;
 
-import ge.tbc.testautomation.abstractClassesInterfaces.Circle;
-import ge.tbc.testautomation.abstractClassesInterfaces.Triangle;
+import ge.tbc.testautomation.annotationsAndStreams.Analyzable;
+import ge.tbc.testautomation.annotationsAndStreams.VariableNameAnnotation;
+
+import java.lang.reflect.Field;
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class Main {
+    @SuppressWarnings("unused")
     public static void main(String[] args) {
-        //Circles
+        Field[] fields = Analyzable.class.getDeclaredFields();
 
-        // Normal
+        List<Field> matching = Arrays.stream(fields)
+                .filter(field -> field.getName().equalsIgnoreCase(field.getAnnotation(VariableNameAnnotation.class).name()))
+                .collect(Collectors.toList());
 
-        Circle circle = new Circle(1.0);
-        circle.printPackageName();
-        System.out.println(circle.getArea());
-        System.out.println(circle.getLength());
+        List<Field> notMatching = Arrays.stream(fields)
+                .filter(field -> !field.getName().equalsIgnoreCase(field.getAnnotation(VariableNameAnnotation.class).name()))
+                .collect(Collectors.toList());
 
+        for (int i = 0; i < matching.size(); i++) {
+            System.out.println("match: " + matching.get(i).getName());
+        }
 
-        // Double size
-        circle.doubleSize();
-        System.out.println(circle.getRadius());
-        System.out.println(+ circle.getArea());
+        for (int i = 0; i < notMatching.size(); i++) {
+            System.out.println("not match: " + notMatching.get(i).getName());
+        }
 
-        //Custom size
-        circle.customSize(3);
-        System.out.println(circle.getRadius());
-        System.out.println(circle.getArea());
-
-        //Wrong one
-        Circle invalidCircle = new Circle(-2.0);
-        System.out.println("Invalid" + invalidCircle.validateFigure());
-
-       // Triangles
-        // Normal
-        // Previous One was 6 and it cant be
-        Triangle triangle = new Triangle(3.0, 4.0, 5.0, 2.4);
-        triangle.printPackageName();
-        System.out.println(triangle.getArea());
-        System.out.println(triangle.getLength());
-        //Double size
-        triangle.doubleSize();
-        System.out.println(triangle.getLength());
-        System.out.println(triangle.getArea());
-
-        //Custom Size
-        triangle.customSize(2.0);
-        System.out.println(triangle.getLength());
-        System.out.println(triangle.getArea());
-        //Wrong
-        Triangle invalidTriangle = new Triangle(1.0, 2.0, 8.0, 2.0);
-        System.out.println("Invalid triangle valid: " + invalidTriangle.validateFigure());
+        int num = 5;
+        String str = "abc";
     }
 }
