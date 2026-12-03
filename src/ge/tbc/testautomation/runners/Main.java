@@ -1,52 +1,32 @@
 package ge.tbc.testautomation.runners;
 
 import ge.tbc.testautomation.abstractClassesInterfaces.Circle;
-import ge.tbc.testautomation.abstractClassesInterfaces.Triangle;
+import ge.tbc.testautomation.abstractClassesInterfaces.Rectangle;
+import ge.tbc.testautomation.generics.AnyPair;
+import ge.tbc.testautomation.generics.FigurePair;
+
+import java.lang.reflect.Field;
+import java.util.Arrays;
 
 public class Main {
     public static void main(String[] args) {
-        //Circles
+        Integer x = 10;
+        String s = "test";
 
-        // Normal
+        AnyPair<Field[], Field[]> pair = getDeclaredFields(x, s);
+        System.out.println(Arrays.asList(pair.getElementOne()));
+        System.out.println(Arrays.asList(pair.getElementTwo()));
 
-        Circle circle = new Circle(1.0);
-        circle.printPackageName();
-        System.out.println(circle.getArea());
-        System.out.println(circle.getLength());
+        Circle c = new Circle(3.0);
+        Rectangle r = new Rectangle(4.0, 5.0);
 
+        FigurePair<Circle, Rectangle> figPair = new FigurePair<>(c, r);
+        System.out.println(figPair);
+    }
 
-        // Double size
-        circle.doubleSize();
-        System.out.println(circle.getRadius());
-        System.out.println(+ circle.getArea());
-
-        //Custom size
-        circle.customSize(3);
-        System.out.println(circle.getRadius());
-        System.out.println(circle.getArea());
-
-        //Wrong one
-        Circle invalidCircle = new Circle(-2.0);
-        System.out.println("Invalid" + invalidCircle.validateFigure());
-
-       // Triangles
-        // Normal
-        // Previous One was 6 and it cant be
-        Triangle triangle = new Triangle(3.0, 4.0, 5.0, 2.4);
-        triangle.printPackageName();
-        System.out.println(triangle.getArea());
-        System.out.println(triangle.getLength());
-        //Double size
-        triangle.doubleSize();
-        System.out.println(triangle.getLength());
-        System.out.println(triangle.getArea());
-
-        //Custom Size
-        triangle.customSize(2.0);
-        System.out.println(triangle.getLength());
-        System.out.println(triangle.getArea());
-        //Wrong
-        Triangle invalidTriangle = new Triangle(1.0, 2.0, 8.0, 2.0);
-        System.out.println("Invalid triangle valid: " + invalidTriangle.validateFigure());
+    private static <K, D> AnyPair<Field[], Field[]> getDeclaredFields(K objOne, D objTwo) {
+        Field[] f1 = objOne.getClass().getDeclaredFields();
+        Field[] f2 = objTwo.getClass().getDeclaredFields();
+        return new AnyPair<>(f1, f2);
     }
 }
